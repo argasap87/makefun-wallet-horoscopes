@@ -47,6 +47,14 @@ function main(): void {
   if (words.length > 20) {
     throw new Error(`line must be at most 20 words, got ${words.length}`);
   }
+  // A horoscope is one sentence: exactly one terminal period, and no
+  // doubled spaces hiding a cut-and-paste join.
+  if (!LINE.trim().endsWith(".")) {
+    throw new Error("line must end with a single period");
+  }
+  if (LINE.includes("  ")) {
+    throw new Error("line must not contain doubled spaces");
+  }
 
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
